@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TKXDXYGXN2.com.ls.meetme"],
+        "components": [
+          { "/": "/add/*", "comment": "friend links: popbyapp.github.io/add/?code=ABC-123" }
+        ]
+      }
+    ]
+  }
+}
