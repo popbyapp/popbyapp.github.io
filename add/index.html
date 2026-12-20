@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pop by · add a friend</title>
+<!--
+  A friend link: popbyapp.github.io/add/?code=ABC-123
+  On an iPhone WITH pop by, the link opens the app instead of this page.
+  Everyone else lands here and sees the code to type in.
+  Nothing is sent anywhere: the code is only read from the link and shown.
+-->
+<style>
+  :root { --bg: #F6E7C8; --card: #FFF6E4; --ink: #4A2A18; --soft: #7A5A44; --orange: #D9622B; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #24160E; --card: #3A2518; --ink: #F6E7C8; --soft: #CDB89A; --orange: #EE8650; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 56px 20px 80px; text-align: center; }
+  .cup { font-size: 56px; line-height: 1; }
+  h1 { font: 800 40px/1.1 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; margin: 8px 0 24px; }
+  section { background: var(--card); border-radius: 20px; padding: 22px 24px; margin: 16px 0; }
+  .code { font: 700 34px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 1px; margin: 6px 0 2px; }
+  .soft { color: var(--soft); margin: 6px 0; }
+  ol { text-align: left; margin: 8px 0 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  a { color: var(--orange); }
+  .fine { color: var(--soft); font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="cup">☕</div>
+  <h1>pop by</h1>
+
+  <section>
+    <p class="soft">a friend wants to add you on pop by. their friend code is</p>
+    <p class="code" id="code">—</p>
+  </section>
+
+  <section>
+    <ol>
+      <li>get <a href="https://apps.apple.com/app/id6848757112">pop by</a> on your iPhone.</li>
+      <li>open it and sign in.</li>
+      <li>type the code above when it asks "here through a text invite?", or tap 👤 and then <b>add a friend</b>.</li>
+    </ol>
+    <p class="soft">already have pop by? open this link on your iPhone and pop by will ask if you'd like to add them.</p>
+  </section>
+
+  <p class="fine">only add friends you know. · <a href="../support.html">help</a></p>
+</main>
+<script>
+  // Show the code from the link (?code=ABC-123). Letters, numbers and "-" only.
+  const code = (new URLSearchParams(location.search).get("code") || "")
+    .toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 7);
+  if (code) document.getElementById("code").textContent = code;
+</script>
+</body>
+</html>
