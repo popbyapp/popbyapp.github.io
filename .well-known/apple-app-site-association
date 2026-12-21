@@ -2,9 +2,25 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TKXDXYGXN2.com.ls.meetme"],
+        "appIDs": [
+          "TKXDXYGXN2.com.ls.meetme"
+        ],
         "components": [
-          { "/": "/add/*", "comment": "friend links: popbyapp.github.io/add/?code=ABC-123" }
+          {
+            "/": "/add/*",
+            "comment": "friend links: popbyapp.github.io/add/?code=ABC-123"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "TKXDXYGXN2.com.ls.popalong"
+        ],
+        "components": [
+          {
+            "/": "/along/*",
+            "comment": "pop along invite links: popbyapp.github.io/along/?code=ABC-123"
+          }
         ]
       }
     ]
