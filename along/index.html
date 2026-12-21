@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pop along · you're invited</title>
+<!--
+  A pop along invite link: popbyapp.github.io/along/?code=ABC-123
+  On an iPhone WITH pop along, the link opens the app instead of this page.
+  Everyone else lands here and sees the code to type in.
+  Nothing is sent anywhere: the code is only read from the link and shown.
+  (When pop along is on the App Store, link "get pop along" to its page.)
+-->
+<style>
+  :root { --bg: #F6E7C8; --card: #FFF6E4; --ink: #4A2A18; --soft: #7A5A44; --orange: #D9622B; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #24160E; --card: #3A2518; --ink: #F6E7C8; --soft: #CDB89A; --orange: #EE8650; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 56px 20px 80px; text-align: center; }
+  .logo { display: block; width: 180px; margin: 0 auto 4px; }  /* the plane windows, from the app icon */
+  h1 { font: 800 40px/1.1 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; margin: 8px 0 24px; }
+  section { background: var(--card); border-radius: 20px; padding: 22px 24px; margin: 16px 0; }
+  .code { font: 700 34px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 1px; margin: 6px 0 2px; }
+  .soft { color: var(--soft); margin: 6px 0; }
+  a { color: var(--orange); }
+  .fine { color: var(--soft); font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="-20 230 1040 480" aria-hidden="true">
+    <path d="M-10 250 H820 Q1000 250 1000 470 Q1000 690 820 690 H-10 Z" fill="#FFF6E4" stroke="#6B3E26" stroke-width="18"/>
+    <path d="M870 300 Q960 330 975 430 H850 Q835 350 870 300 Z" fill="#3F7F7A" stroke="#6B3E26" stroke-width="12"/>
+    <rect x="0" y="600" width="960" height="22" fill="#9C3D1F"/>
+    <rect x="0" y="622" width="950" height="22" fill="#D9622B"/>
+    <rect x="0" y="644" width="930" height="22" fill="#F0A33A"/>
+    <g fill="#CFE3DD" stroke="#6B3E26" stroke-width="16">
+      <rect x="60" y="360" width="150" height="200" rx="75"/>
+      <rect x="260" y="360" width="150" height="200" rx="75"/>
+      <rect x="460" y="360" width="150" height="200" rx="75"/>
+      <rect x="660" y="360" width="150" height="200" rx="75"/>
+    </g>
+    <circle cx="135" cy="470" r="62" fill="#E8957A"/>
+    <circle cx="335" cy="470" r="62" fill="#F0B04A"/>
+    <circle cx="535" cy="470" r="62" fill="#A9AD5E"/>
+  </svg>
+  <h1>pop along</h1>
+
+  <section>
+    <p class="soft">a friend wants to pop along with you: sharing trips, and who's going where</p>
+    <p class="code" id="code">—</p>
+    <p class="soft">get pop along, then tap 👥 and type this code under "got an invite code?".</p>
+  </section>
+
+  <p class="fine">each invite works once, for 30 days. you pick what your friend sees from you, and nothing is shared until you say yes.</p>
+</main>
+<script>
+  // Show the code from the link (?code=ABC-123). Letters, numbers and "-" only.
+  const code = (new URLSearchParams(location.search).get("code") || "")
+    .toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 7);
+  if (code) document.getElementById("code").textContent = code;
+</script>
+</body>
+</html>
