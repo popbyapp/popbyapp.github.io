@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>get pop by</title>
+<!--
+  popbyapp.github.io/get/ : where every "get pop by" link goes.
+  The links are near the bottom of this page, so they can change here at any
+  time without a new build of the app.
+  Nothing is collected or sent anywhere.
+-->
+<style>
+  :root { --bg: #F6E7C8; --card: #FFF6E4; --ink: #4A2A18; --soft: #7A5A44; --orange: #D9622B; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #24160E; --card: #3A2518; --ink: #F6E7C8; --soft: #CDB89A; --orange: #EE8650; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 56px 20px 80px; text-align: center; }
+  .logo { display: inline-block; width: 52px; vertical-align: -4px; margin-right: 4px; }  /* our little table, from the app icon, before "pop by" */
+  h1 { font: 800 40px/1.1 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; margin: 8px 0 24px; }
+  section { background: var(--card); border-radius: 20px; padding: 22px 24px; margin: 16px 0; }
+  .button { display: inline-block; background: var(--orange); color: #FFF6E4; font-weight: 600; text-decoration: none; border-radius: 999px; padding: 12px 28px; margin: 4px 0; }
+  .soft { color: var(--soft); margin: 6px 0; }
+  a { color: var(--orange); }
+  .fine { color: var(--soft); font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="96 76 856 808" aria-hidden="true">
+  <g>
+    <circle cx="512" cy="182" r="88" fill="#D9622B" fill-opacity=".75"/>
+    <circle cx="198" cy="410" r="88" fill="#F0A33A" fill-opacity=".75"/>
+    <circle cx="318" cy="778" r="88" fill="#9C3D1F" fill-opacity=".75"/>
+    <circle cx="706" cy="778" r="88" fill="#A5A53C" fill-opacity=".75"/>
+    <g fill="#FFF6E4" fill-opacity=".85">
+      <ellipse cx="482" cy="146" rx="24" ry="14" transform="rotate(-35 482 146)"/>
+      <ellipse cx="168" cy="374" rx="24" ry="14" transform="rotate(-35 168 374)"/>
+      <ellipse cx="288" cy="742" rx="24" ry="14" transform="rotate(-35 288 742)"/>
+      <ellipse cx="676" cy="742" rx="24" ry="14" transform="rotate(-35 676 742)"/>
+    </g>
+  </g>
+  <circle cx="512" cy="512" r="190" fill="#6B3E26"/>
+  <circle cx="512" cy="512" r="150" fill="#8A5434"/>
+  <circle cx="512" cy="512" r="108" fill="#6B3E26"/>
+  <circle cx="512" cy="512" r="66" fill="#8A5434"/>
+  <g transform="translate(815 410) rotate(-20)" stroke="#6B3E26" stroke-width="14">
+    <rect x="62" y="-78" width="36" height="156" rx="18" fill="#E8C892"/>
+    <rect x="-62" y="-62" width="124" height="124" rx="28" fill="#FFF6E4"/>
+  </g>
+</svg></span> pop by</h1>
+
+  <!-- Shown until there's a link below. -->
+  <section id="ask">
+    <p>pop by is still being tested.</p>
+    <p class="soft">ask the friend who invited you for their TestFlight link, then tap their "add me" link.</p>
+  </section>
+
+  <!-- Shown when testFlight has a link. -->
+  <section id="test" hidden>
+    <p>pop by is still being tested, and you're welcome to try it early.</p>
+    <p><a class="button" id="testLink" href="#">get pop by</a></p>
+    <p class="soft">you'll get TestFlight first, Apple's free app for trying new apps. then go back to your friend's text and tap the link to add them.</p>
+  </section>
+
+  <!-- Shown when appStore has a link. -->
+  <section id="store" hidden>
+    <p>let friends know where you're headed.</p>
+    <p><a class="button" id="storeLink" href="#">get pop by</a></p>
+    <p class="soft">then go back to your friend's text and tap the link to add them.</p>
+  </section>
+
+  <p class="fine">for iPhones with iOS 18 or newer.</p>
+</main>
+<script>
+  // ⬇️ THE LINKS. Paste one between the quotes. If both are filled in, the App Store wins.
+  const testFlight = "https://testflight.apple.com/join/BW9y4nyD";
+  const appStore = "";     // at launch: https://apps.apple.com/app/id6848757112
+
+  const show = appStore ? "store" : testFlight ? "test" : "ask";
+  if (show !== "ask") {
+    document.getElementById(show + "Link").href = appStore || testFlight;
+    document.getElementById("ask").hidden = true;
+    document.getElementById(show).hidden = false;
+  }
+</script>
+</body>
+</html>
